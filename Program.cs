@@ -18,15 +18,13 @@ class Program
             new Student{Id=4, Name="Dung", Score=7}
         };
 
-        var goodStudents = from s in students
-                           where s.Score >= 8
-                           select s;
+        var studentNames = students.Select(s => s.Name);
 
-        Console.WriteLine("Sinh vien diem >= 8:");
+        Console.WriteLine("Danh sach ten sinh vien:");
 
-        foreach (var s in goodStudents)
+        foreach (var name in studentNames)
         {
-            Console.WriteLine(s.Id + " - " + s.Name + " - " + s.Score);
+            Console.WriteLine(name);
         }
     }
 }
