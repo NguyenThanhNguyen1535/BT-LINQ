@@ -9,15 +9,10 @@ class Program
         Console.WriteLine("Ma sinh vien : 2415053122331");
         Console.WriteLine("Name : Nguyen Thanh Nguyen");
         Console.WriteLine("Class : 24T3");
-        List<int> numbers = new List<int> { 1, 2, 2, 3, 4, 4, 5 };
+        List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
 
-        var uniqueNumbers = numbers.Distinct();
+        int total = numbers.Sum();
 
-        Console.WriteLine("Danh sach sau khi loai bo phan tu trung:");
-
-        foreach (var n in uniqueNumbers)
-        {
-            Console.WriteLine(n);
-        }
+        Console.WriteLine("Tong cac so: " + total);
     }
 }
