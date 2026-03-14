@@ -18,13 +18,15 @@ class Program
             new Student{Id=4, Name="Dung", Score=7}
         };
 
-        var studentNames = students.Select(s => s.Name);
+        var sortedStudents = from s in students
+                             orderby s.Score descending
+                             select s;
 
-        Console.WriteLine("Danh sach ten sinh vien:");
+        Console.WriteLine("Sinh vien sap xep theo diem giam dan:");
 
-        foreach (var name in studentNames)
+        foreach (var s in sortedStudents)
         {
-            Console.WriteLine(name);
+            Console.WriteLine(s.Name + " - " + s.Score);
         }
     }
 }
