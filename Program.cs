@@ -9,24 +9,15 @@ class Program
         Console.WriteLine("Ma sinh vien : 2415053122331");
         Console.WriteLine("Name : Nguyen Thanh Nguyen");
         Console.WriteLine("Class : 24T3");
+        List<int> numbers = new List<int> { 1, 2, 2, 3, 4, 4, 5 };
 
-        List<Student> students = new List<Student>()
-        {
-            new Student{Id=1, Name="An", Score=8},
-            new Student{Id=2, Name="Binh", Score=6},
-            new Student{Id=3, Name="Chi", Score=9},
-            new Student{Id=4, Name="Dung", Score=7}
-        };
+        var uniqueNumbers = numbers.Distinct();
 
-        bool hasFailStudent = students.Any(s => s.Score < 5);
+        Console.WriteLine("Danh sach sau khi loai bo phan tu trung:");
 
-        if (hasFailStudent)
+        foreach (var n in uniqueNumbers)
         {
-            Console.WriteLine("Co sinh vien rot");
-        }
-        else
-        {
-            Console.WriteLine("Khong co sinh vien rot");
+            Console.WriteLine(n);
         }
     }
 }
