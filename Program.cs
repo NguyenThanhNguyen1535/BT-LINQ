@@ -1,6 +1,14 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
+
+class Student
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public double Score { get; set; }
+}
 
 class Program
 {
@@ -9,10 +17,16 @@ class Program
         Console.WriteLine("Ma sinh vien : 2415053122331");
         Console.WriteLine("Name : Nguyen Thanh Nguyen");
         Console.WriteLine("Class : 24T3");
-        List<int> numbers = new List<int> { 1, 2, 3, 4, 5 };
+        List<Student> students = new List<Student>()
+        {
+            new Student{Id=1, Name="An", Score=8},
+            new Student{Id=2, Name="Binh", Score=6},
+            new Student{Id=3, Name="Chi", Score=9},
+            new Student{Id=4, Name="Dung", Score=7}
+        };
 
-        int total = numbers.Sum();
+        double avgScore = students.Average(s => s.Score);
 
-        Console.WriteLine("Tong cac so: " + total);
+        Console.WriteLine("Diem trung binh: " + avgScore);
     }
 }
