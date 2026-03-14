@@ -18,11 +18,10 @@ class Program
             new Student{Id=4, Name="Dung", Score=7}
         };
 
-        var topStudent = (from s in students
-                          orderby s.Score descending
-                          select s).First();
+        var countPass = (from s in students
+                         where s.Score >= 7
+                         select s).Count();
 
-        Console.WriteLine("Sinh vien diem cao nhat:");
-        Console.WriteLine(topStudent.Name + " - " + topStudent.Score);
+        Console.WriteLine("So sinh vien dat (Score >= 7): " + countPass);
     }
 }
