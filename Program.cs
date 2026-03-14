@@ -11,12 +11,10 @@ class Program
         Console.WriteLine("Class : 24T3");
         List<int> numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8 };
 
-        var squares = from n in numbers
-                      select n * n;
+        var countEven = (from n in numbers
+                         where n % 2 == 0
+                         select n).Count();
 
-        foreach (var n in squares)
-        {
-            Console.WriteLine(n);
-        }
+        Console.WriteLine(countEven);
     }
 }
