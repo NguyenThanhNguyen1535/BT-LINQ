@@ -11,11 +11,11 @@ class Program
         Console.WriteLine("Class : 24T3");
         List<int> numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8 };
 
-        var result = from n in numbers
-                     where n > 5
-                     select n;
+        var sortedNumbers = from n in numbers
+                            orderby n
+                            select n;
 
-        foreach (var n in result)
+        foreach (var n in sortedNumbers)
         {
             Console.WriteLine(n);
         }
