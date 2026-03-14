@@ -18,18 +18,15 @@ class Program
             new Student{Id=4, Name="Dung", Score=7}
         };
 
-        var student = (from s in students
-                       where s.Score > 7
-                       select s).FirstOrDefault();
+        bool hasFailStudent = students.Any(s => s.Score < 5);
 
-        if (student != null)
+        if (hasFailStudent)
         {
-            Console.WriteLine("Sinh vien dau tien co diem > 7:");
-            Console.WriteLine(student.Name + " - " + student.Score);
+            Console.WriteLine("Co sinh vien rot");
         }
         else
         {
-            Console.WriteLine("Khong co sinh vien nao co diem > 7");
+            Console.WriteLine("Khong co sinh vien rot");
         }
     }
 }
