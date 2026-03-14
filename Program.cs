@@ -25,8 +25,23 @@ class Program
             new Student{Id=4, Name="Dung", Score=7}
         };
 
-        double avgScore = students.Average(s => s.Score);
+        var groups = students.GroupBy(s =>
+        {
+            if (s.Score >= 8) return "Gioi";
+            else if (s.Score >= 6) return "Kha";
+            else return "Trung binh";
+        });
 
-        Console.WriteLine("Diem trung binh: " + avgScore);
+        foreach (var group in groups)
+        {
+            Console.WriteLine("Xep loai: " + group.Key);
+
+            foreach (var s in group)
+            {
+                Console.WriteLine(s.Name + " - " + s.Score);
+            }
+
+            Console.WriteLine();
+        }
     }
 }
