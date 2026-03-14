@@ -12,7 +12,7 @@ class Program
         List<int> numbers = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8 };
 
         var sortedNumbers = from n in numbers
-                            orderby n
+                            orderby n descending
                             select n;
 
         foreach (var n in sortedNumbers)
